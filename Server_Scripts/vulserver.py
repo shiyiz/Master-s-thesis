@@ -42,6 +42,7 @@ INFLUXDB_PORT = 8086
 INFLUXDB_USER = 'grafana'
 INFLUXDB_PASS = 'iot_secure_pass'
 INFLUXDB_DB   = 'iot_sensors'
+# change to your own db credential
 
 influx_client = None
 try:
@@ -74,7 +75,7 @@ device_config = {
 # ─────────────────────────────────────────────
 # Setup SQLite (intentionally vulnerable)
 # ─────────────────────────────────────────────
-DB_PATH = '/tmp/iot_users.db'
+DB_PATH = '/tmp/iot_users.db' # change to your own directory
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)

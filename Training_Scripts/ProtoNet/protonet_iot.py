@@ -36,6 +36,7 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 # ─────────────────────────────────────────────────────────────────
 DATA_DIR   = r"G:\iot_dataset\balanced_dataset"
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
+# change toi your own files
 
 """
 # ── 54-class novel split ──────────────────────────────────────────

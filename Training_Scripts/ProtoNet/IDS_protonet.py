@@ -43,6 +43,7 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 # ─────────────────────────────────────────────────────────────────
 DATA_DIR   = r"G:\iot_dataset\balanced_dataset"
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
+# change toi your own files
 
 # ── The 3 benign classes — always in support set during evaluation ─
 BENIGN_CLASSES = {

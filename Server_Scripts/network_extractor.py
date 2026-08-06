@@ -12,7 +12,7 @@ from collections import defaultdict
 # Configuration
 # ─────────────────────────────────────────────
 INTERFACE = "wlan0"
-FEATURES_DIR = "/home/shiyiz/iot_project/features"
+FEATURES_DIR = "/home/shiyiz/iot_project/features"  # change to your own directory
 AUTO_SAVE_INTERVAL = 30
 
 # Ports to monitor
@@ -40,7 +40,7 @@ PORT_PROTOCOL = {
     2244: 'SSH', 3000: 'HTTP', 5000: 'HTTP', 8080: 'HTTP', 8086: 'HTTP',
 }
 
-PI_IP = "192.168.1.215"
+PI_IP = "192.168.1.215" # change to your own
 port_filter = " or ".join(["port " + str(p) for p in MONITORED_PORTS])
 
 # ─────────────────────────────────────────────
@@ -78,7 +78,7 @@ DDOS_MODE_ARG = (_mode == "ddos")   # resolved below after DDOS_MODE definition
 # VM1 (192.168.1.151): backdoor installer / reverse shell handler (Meterpreter etc.)
 # VM2 (192.168.1.156): data receiver / exfiltration target (nc listener etc.)
 # Works for Meterpreter, netcat, Python shells, Cobalt Strike, any future C2.
-BACKDOOR_C2_IPS = {"192.168.1.151", "192.168.1.156", "192.168.1.170"}
+BACKDOOR_C2_IPS = {"192.168.1.151", "192.168.1.156", "192.168.1.170"} # change to your own ips
 
 # MitM VM roles — one VM per attack type, label by src_ip post-capture
 # VM1 (192.168.1.150): MitM_ARP        — ARP spoof + data manipulation

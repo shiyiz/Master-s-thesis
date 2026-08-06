@@ -56,7 +56,7 @@ except ImportError:
 TEST_SIZE    = 0.25
 RANDOM_STATE = 42
 N_JOBS       = -1
-OUT_DIR      = './benchmark_results'
+OUT_DIR      = './benchmark_results' # change to your own directory
 TOP_FEATS    = 20
 
 # PyTorch training
