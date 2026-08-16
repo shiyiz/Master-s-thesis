@@ -40,7 +40,7 @@ PORT_PROTOCOL = {
     2244: 'SSH', 3000: 'HTTP', 5000: 'HTTP', 8080: 'HTTP', 8086: 'HTTP',
 }
 
-PI_IP = "192.168.1.215" # change to your own
+PI_IP = "192.168.1.215" # change to your own IP
 port_filter = " or ".join(["port " + str(p) for p in MONITORED_PORTS])
 
 # ─────────────────────────────────────────────
