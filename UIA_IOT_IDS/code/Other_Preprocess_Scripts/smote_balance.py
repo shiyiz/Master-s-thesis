@@ -33,6 +33,7 @@ from sklearn.preprocessing import LabelEncoder
 # ── Config ────────────────────────────────────────────────────────────────────
 DATASET_DIR = r"G:\iot_dataset\Final_dataset"
 OUTPUT_DIR  = r"G:\iot_dataset\balanced_dataset"
+# change to your own directory
 
 # Columns to always drop (metadata)
 DROP_META = [
