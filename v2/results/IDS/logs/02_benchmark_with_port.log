@@ -1,0 +1,162 @@
+
+====================================================================
+  BENCHMARK — FINEGRAINED
+====================================================================
+[DATA] G:\update\new\prepared
+  train 1,216,504 rows | test 571,328 rows | 64 features | stored RAW
+  label_mode=fine: 54 train classes / 54 test classes | drop_port=False
+
+  Train class counts:
+Benign                       52168
+Benign_Grafana               52168
+Benign_SSH                   52168
+BruteForce_HTTP              30000
+DDoS_ACK_Fragmentation       30000
+DDoS_ICMP_Flood              30000
+DDoS_SYN_Flood               30000
+DDoS_TCP_Flood               30000
+DDoS_UDP_Flood               30000
+FalseDataInjection_Replay    30000
+FalseDataInjection_Sensor    30000
+Mirai_GREIP_Flood            30000
+Mirai_Greeth_Flood           30000
+Mirai_UDPPlain               30000
+Recon_Nmap_SYN               30000
+Recon_VulScan                30000
+Spoofing_SSH                 30000
+Web_FileUpload               30000
+BruteForce_FTP               20000
+BruteForce_Telnet            20000
+DDoS_PSHACK_Flood            20000
+DDoS_RSTFIN_Flood            20000
+DDoS_UDP_Fragmentation       20000
+DoS_ICMP_Flood               20000
+DoS_PSHACK_Flood             20000
+DoS_RSTFIN_Flood             20000
+DoS_SYN_Flood                20000
+DoS_TCP_Flood                20000
+DoS_UDP_Flood                20000
+Recon_Masscan                20000
+Recon_Nmap_OS                20000
+Recon_Nmap_Service           20000
+Recon_Web                    20000
+Spoofing_FTP                 20000
+Spoofing_HTTP_Alt            20000
+Spoofing_Telnet              20000
+Web_CmdInjection             20000
+Web_ConfigTamper             20000
+Web_Firmware                 20000
+Web_SQLi                     20000
+Web_Traversal                20000
+Web_UserEnum                 20000
+Web_XSS                      20000
+Backdoor_C2Beacon            10000
+Backdoor_C2_Mirai            10000
+Backdoor_Exfiltration        10000
+Backdoor_ReverseShell        10000
+BruteForce_SSH               10000
+Recon_Ping                   10000
+Replay_Sensor_Scapy          10000
+Spoofing_Flask               10000
+Spoofing_HTTP                10000
+Spoofing_MitM_ARP_Scapy      10000
+Spoofing_Sensor_Scapy        10000
+
+  Test class counts (real rows):
+Benign                       209871
+FalseDataInjection_Sensor     39658
+Mirai_UDPPlain                17857
+Recon_Nmap_SYN                16171
+DDoS_UDP_Flood                14564
+DDoS_ICMP_Flood               11630
+Mirai_Greeth_Flood             9226
+Spoofing_SSH                   8699
+Web_FileUpload                 8613
+FalseDataInjection_Replay      8429
+Benign_SSH                     8229
+DDoS_TCP_Flood                 8020
+BruteForce_HTTP                7858
+DDoS_ACK_Fragmentation         7376
+Recon_VulScan                  7077
+DDoS_SYN_Flood                 7039
+Mirai_GREIP_Flood              7033
+DoS_TCP_Flood                  6914
+BruteForce_FTP                 6862
+DDoS_UDP_Fragmentation         6847
+DoS_PSHACK_Flood               6798
+DDoS_PSHACK_Flood              6709
+DDoS_RSTFIN_Flood              6614
+BruteForce_Telnet              6607
+Spoofing_FTP                   6546
+Recon_Nmap_OS                  6470
+Recon_Nmap_Service             6352
+Web_Traversal                  6302
+Web_UserEnum                   6258
+Recon_Web                      6158
+DoS_ICMP_Flood                 6108
+DoS_UDP_Flood                  6105
+Web_ConfigTamper               5993
+Web_Firmware                   5917
+Spoofing_Telnet                5901
+Web_XSS                        5879
+DoS_RSTFIN_Flood               5851
+Web_CmdInjection               5811
+Web_SQLi                       5747
+DoS_SYN_Flood                  5350
+Spoofing_HTTP_Alt              5195
+Recon_Masscan                  5056
+BruteForce_SSH                 3463
+Spoofing_Flask                 3051
+Spoofing_HTTP                  3038
+Backdoor_Exfiltration          1527
+Backdoor_C2Beacon              1351
+Backdoor_ReverseShell          1350
+Recon_Ping                     1120
+Benign_Grafana                 1094
+Backdoor_C2_Mirai               936
+Replay_Sensor_Scapy             905
+Spoofing_MitM_ARP_Scapy         904
+Spoofing_Sensor_Scapy           889
+
+  [XGBoost] training on 1,216,504 rows ...
+  [XGBoost] 656.8s | Acc=0.9836 macroF1=0.9681 macroP=0.9700 macroR=0.9678
+
+  Saved results → G:\update\new\results_v4\benchmark_with_port\finegrained
+
+====================================================================
+  BENCHMARK — COARSE
+====================================================================
+[DATA] G:\update\new\prepared
+  train 1,216,504 rows | test 571,328 rows | 64 features | stored RAW
+  label_mode=coarse: 10 train classes / 10 test classes | drop_port=False
+
+  Train class counts:
+DDoS                    210000
+Web_Based               170000
+Benign                  156504
+Recon                   150000
+Spoofing                130000
+DoS                     120000
+Mirai                   100000
+BruteForce               80000
+False_Data_Injection     70000
+Backdoor                 30000
+
+  Test class counts (real rows):
+Benign                  219194
+DDoS                     68799
+Web_Based                50520
+False_Data_Injection     48992
+Recon                    48404
+DoS                      37126
+Mirai                    35052
+Spoofing                 34223
+BruteForce               24790
+Backdoor                  4228
+
+  [XGBoost] training on 1,216,504 rows ...
+  [XGBoost] 156.0s | Acc=0.9950 macroF1=0.9935 macroP=0.9940 macroR=0.9929
+
+  Saved results → G:\update\new\results_v4\benchmark_with_port\coarse
+
+[DONE] Results in: G:\update\new\results_v4\benchmark_with_port

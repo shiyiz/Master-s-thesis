@@ -1,0 +1,11 @@
+,Backdoor,Benign,BruteForce,DDoS,DoS,False_Data_Injection,Mirai,Recon,Spoofing,Web_Based
+Backdoor,4228,0,0,0,0,0,0,0,0,0
+Benign,0,219164,2,1,2,25,0,0,0,0
+BruteForce,0,1,24382,0,0,0,0,0,0,407
+DDoS,0,0,0,67880,846,0,0,6,67,0
+DoS,0,0,0,1669,35437,0,0,8,12,0
+False_Data_Injection,0,17,0,0,0,48973,0,0,1,1
+Mirai,0,0,0,0,0,0,35052,0,0,0
+Recon,0,0,0,25,16,0,0,48332,31,0
+Spoofing,0,0,0,172,0,2,0,101,33948,0
+Web_Based,0,0,273,0,0,0,0,0,0,50247

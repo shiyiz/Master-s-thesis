@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# merged copies are rebuilt from the parts (each > 100 MB)
+UIA_IOT_IDS/dataset/IDS_Dataset/Prepared/train.csv
+UIA_IOT_IDS/dataset/IDS_Dataset/Prepared/test.csv
+# model weights are not part of the release
+*.pt
+xgboost_model.json

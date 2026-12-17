@@ -1,0 +1,159 @@
+--- pi_base.py	2026-11-14 11:36:49.769982628 +0100
++++ network_extractor_v2.py	2026-11-14 11:36:46.708709800 +0100
+@@ -89,6 +89,7 @@
+ MITM_MODE     = (_mode == "mitm")
+ DOS_MODE      = (_mode == "dos")
+ DDOS_MODE_ARG = (_mode == "ddos")   # resolved below after DDOS_MODE definition
++FRAG_MODE     = (_mode == "frag")   # v2 (F): IP-fragmentation capture (UDP/ACK frag)
+ 
+ # Backdoor C2 IPs — any TCP between Pi and these IPs = Backdoor, port-agnostic.
+ # VM1 (192.168.1.151): backdoor installer / reverse shell handler (Meterpreter etc.)
+@@ -109,7 +110,7 @@
+ # Real sensor IPs — traffic from these in MITM_MODE = intercepted (MitM_ARP)
+ SENSOR_IPS = {"192.168.1.116", "192.168.1.128", "192.168.1.162"}
+ 
+-if GRE_MODE or RECON_MODE or DDOS_MODE_ARG or DOS_MODE:
++if GRE_MODE or RECON_MODE or DDOS_MODE_ARG or DOS_MODE or FRAG_MODE:
+     # Capture ALL traffic to RPi - disconnect SSH first!
+     # DDoS/DoS need all traffic since src_ip is random/spoofed
+     CAPTURE_FILTER = "dst host " + PI_IP
+@@ -137,7 +138,7 @@
+ DDOS_ATTACKER_IP = '192.168.1.150'  # VM1 IP for DDoS flows
+ 
+ # v2 (E5): normal mode = no attack-specific mode selected
+-NORMAL_MODE = not (GRE_MODE or RECON_MODE or BACKDOOR_MODE or MITM_MODE or DOS_MODE or DDOS_MODE)
++NORMAL_MODE = not (GRE_MODE or RECON_MODE or BACKDOOR_MODE or MITM_MODE or DOS_MODE or DDOS_MODE or FRAG_MODE)
+ 
+ # UDP/ICMP packet window - group N packets into one flow row
+ UDP_PACKET_WINDOW = 10   # 10 packets per row for UDP/ICMP
+@@ -447,6 +448,110 @@
+         parse_errors += 1
+ 
+ 
++pending_frag = {}   # v2 (F): IP-header line stashed until its payload line arrives
++
++def _strip_port(tok):
++    # "192.168.1.150.2442" -> "192.168.1.150" ; bare IPv4 left unchanged.
++    seg = tok.split('.')
++    if len(seg) == 5:          # a.b.c.d.port
++        return '.'.join(seg[:4])
++    return tok
++
++def parse_frag_verbose(line):
++    """v2 (F): frag-mode parser for tcpdump -v output (IP fragmentation).
++
++    Each fragment prints on TWO lines, e.g. a UDP fragmentation flood:
++      line 1:  <ts> IP (tos .., id 83, offset 0,  flags [+], proto UDP (17), length 36)
++      line 2:      192.168.1.150.2442 > 192.168.1.215.5000: UDP, length 1200   (first frag, has ports)
++    or a non-first fragment:
++      line 1:  <ts> IP (tos .., id 83, offset 16, flags [+], proto UDP (17), length 36)
++      line 2:      192.168.1.150 > 192.168.1.215: ip-proto-17                   (no ports)
++
++    The HEADER line's "length" is THIS fragment's real IP size (not the reassembled
++    datagram length shown on the first fragment's payload line). A packet is a fragment
++    when the header has 'flags [+]' (more fragments) OR a non-zero 'offset'. Handles both
++    UDP (proto 17) and TCP/ACK (proto 6) fragmentation. Non-fragment traffic (sensors etc.)
++    is rebuilt and passed to the normal parser, exactly like gre mode. Only used in frag mode.
++    """
++    global total_packets, parse_errors, pending_frag
++    try:
++        parts = line.split()
++        if not parts:
++            return
++        # ── IP-header line ──
++        if len(parts) >= 2 and parts[1] == 'IP' and 'proto' in parts:
++            try:
++                ts = float(parts[0])
++            except ValueError:
++                return
++            proto = None
++            for i, t in enumerate(parts):
++                if t == 'proto' and i + 2 < len(parts):
++                    try:
++                        proto = int(parts[i + 2].strip('(),'))
++                    except ValueError:
++                        pass
++            length = None
++            offset = 0
++            more = False
++            for i, t in enumerate(parts):
++                if t == 'length' and i + 1 < len(parts):
++                    try:
++                        length = int(parts[i + 1].rstrip(')'))
++                    except ValueError:
++                        pass
++                if t == 'offset' and i + 1 < len(parts):
++                    try:
++                        offset = int(parts[i + 1].rstrip(','))
++                    except ValueError:
++                        pass
++                if t.startswith('[+]'):
++                    more = True
++            is_frag = more or offset > 0
++            pending_frag = {'ts': ts, 'ts_str': parts[0], 'proto': proto,
++                            'length': length, 'is_frag': is_frag}
++            return
++        # ── single-line records (ARP etc.) ──
++        if len(parts) >= 2 and parts[1].startswith('ARP'):
++            pending_frag = {}
++            parse_tcpdump_line(line)
++            return
++        # ── payload line ──
++        if '>' in parts and pending_frag:
++            pf = pending_frag
++            pending_frag = {}
++            # Non-fragment (sensor TCP/UDP/ICMP): behave exactly like v1 normal capture.
++            if not pf.get('is_frag') or pf.get('length') is None:
++                parse_tcpdump_line(pf['ts_str'] + ' IP ' + line.strip())
++                return
++            gi = parts.index('>')
++            if gi == 0 or gi + 1 >= len(parts):
++                return
++            src_ip = _strip_port(parts[gi - 1])
++            dst_ip = _strip_port(parts[gi + 1].rstrip(':'))
++            if dst_ip != PI_IP:
++                return
++            proto     = pf['proto'] if pf['proto'] is not None else 0
++            total_len = pf['length'] + 14     # + Ethernet frame
++            buf_key = ('frag', dst_ip, 0)
++            with lock:
++                if buf_key not in udp_buffers:
++                    udp_buffers[buf_key] = []
++                udp_buffers[buf_key].append({
++                    'timestamp': pf['ts'], 'pkt_len': total_len,
++                    'src_ip': src_ip, 'dst_ip': dst_ip,
++                    'dst_port': 0, 'header_size': IP_ONLY_HEADER_SIZE,
++                    'flags': '', 'proto': proto})
++                total_packets += 1
++                if len(udp_buffers[buf_key]) >= UDP_PACKET_WINDOW:
++                    # file fragmentation flood under the attacker IP (src is spoofed)
++                    flush_udp_buffer(buf_key, DDOS_ATTACKER_IP)
++            update_port_stats(0, total_len, 'fwd')
++            return
++    except Exception:
++        parse_errors += 1
++
++
+ def handle_portless_line(parts, timestamp, src_ip, dst_ip):
+     """v2 (E3): route IP packets that carry no port numbers.
+ 
+@@ -1573,8 +1678,8 @@
+         '-l',
+         '--immediate-mode',
+     ]
+-    if GRE_MODE:
+-        cmd.append('-v')   # v2 (A): verbose gives IP total length for GRE packets
++    if GRE_MODE or FRAG_MODE:
++        cmd.append('-v')   # v2 (A/F): verbose gives per-fragment / GRE IP length
+     cmd.append(CAPTURE_FILTER)
+ 
+     try:
+@@ -1593,6 +1698,8 @@
+                 break
+             if GRE_MODE:
+                 parse_gre_verbose(line)   # v2 (A): two-line -v format
++            elif FRAG_MODE:
++                parse_frag_verbose(line)  # v2 (F): two-line -v fragment format
+             else:
+                 parse_tcpdump_line(line)
+ 

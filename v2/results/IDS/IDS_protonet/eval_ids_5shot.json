@@ -1,0 +1,51 @@
+{
+  "classes": [
+    "Normal",
+    "Attack"
+  ],
+  "confusion_matrix": [
+    [
+      17967,
+      33
+    ],
+    [
+      77,
+      5923
+    ]
+  ],
+  "accuracy": 0.9954166666666666,
+  "precision": 0.9944593687038281,
+  "recall": 0.9871666666666666,
+  "f1_score": 0.9907995985279358,
+  "per_class": {
+    "Normal": {
+      "precision": 0.9957326535136334,
+      "recall": 0.9981666666666666,
+      "f1": 0.9969481744534457,
+      "support": 18000
+    },
+    "Attack": {
+      "precision": 0.9944593687038281,
+      "recall": 0.9871666666666666,
+      "f1": 0.9907995985279358,
+      "support": 6000
+    }
+  },
+  "model": "IDS-ProtoNet",
+  "k_shot": 5,
+  "episodes": 400,
+  "detection_rate": 0.9871666666666666,
+  "false_alarm_rate": 0.0018333333333333333,
+  "per_attack_detection": {
+    "BruteForce_HTTP": 0.9833333333333333,
+    "DDoS_ICMP_Flood": 1.0,
+    "DDoS_UDP_Fragmentation": 1.0,
+    "DoS_RSTFIN_Flood": 1.0,
+    "FalseDataInjection_Replay": 0.9895833333333334,
+    "Mirai_Greeth_Flood": 1.0,
+    "Recon_Masscan": 1.0,
+    "Spoofing_SSH": 1.0,
+    "Web_SQLi": 0.9083333333333333,
+    "Web_XSS": 0.9925925925925926
+  }
+}

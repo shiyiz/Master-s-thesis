@@ -1,0 +1,58 @@
+========================================================================
+MAML  |  mode=54class  |  5-way 5-shot  |  device=cuda
+========================================================================
+[DATA] G:\update\new\prepared
+  train 1,216,504 rows | test 571,328 rows | 64 features | stored RAW
+  dropping 1 constant (in train) features: ['DNS']
+  label_mode=fine: 54 train classes / 54 test classes | drop_port=False
+  Features: 87  Classes: 54
+  Saved feature names (87)
+  Base  (44):  ['Backdoor_C2Beacon', 'Backdoor_C2_Mirai', 'Backdoor_Exfiltration', 'Backdoor_ReverseShell', 'Benign', 'Benign_Grafana', 'Benign_SSH', 'BruteForce_FTP', 'BruteForce_SSH', 'BruteForce_Telnet', 'DDoS_ACK_Fragmentation', 'DDoS_PSHACK_Flood', 'DDoS_RSTFIN_Flood', 'DDoS_SYN_Flood', 'DDoS_TCP_Flood', 'DDoS_UDP_Flood', 'DoS_ICMP_Flood', 'DoS_PSHACK_Flood', 'DoS_SYN_Flood', 'DoS_TCP_Flood', 'DoS_UDP_Flood', 'FalseDataInjection_Sensor', 'Mirai_GREIP_Flood', 'Mirai_UDPPlain', 'Recon_Nmap_OS', 'Recon_Nmap_SYN', 'Recon_Nmap_Service', 'Recon_Ping', 'Recon_VulScan', 'Recon_Web', 'Replay_Sensor_Scapy', 'Spoofing_FTP', 'Spoofing_Flask', 'Spoofing_HTTP', 'Spoofing_HTTP_Alt', 'Spoofing_MitM_ARP_Scapy', 'Spoofing_Sensor_Scapy', 'Spoofing_Telnet', 'Web_CmdInjection', 'Web_ConfigTamper', 'Web_FileUpload', 'Web_Firmware', 'Web_Traversal', 'Web_UserEnum']
+  Novel (10): ['BruteForce_HTTP', 'DDoS_ICMP_Flood', 'DDoS_UDP_Fragmentation', 'DoS_RSTFIN_Flood', 'FalseDataInjection_Replay', 'Mirai_Greeth_Flood', 'Recon_Masscan', 'Spoofing_SSH', 'Web_SQLi', 'Web_XSS']
+
+  Base  : 966,504 rows  44 classes
+  Val   : 250,000 rows (novel classes, train.csv)
+  Novel : 75,222 rows  10 classes (test.csv)
+  Input dim: 87
+  Test n_way: 5
+
+  Train sampler: 44 valid classes
+  Test  sampler: 10 valid classes
+
+  Model params: 139,653
+  Episodes: 10000  Inner steps: 5
+  Inner lr: 0.01  Meta lr: 0.001  decay: x0.5 every 2000 ep
+
+========================================================================
+META-TRAINING
+========================================================================
+  Ep    500  loss=0.3117  train_acc=0.8988  base_acc=0.9459±0.0088  val_novel_acc=0.9319±0.0111
+  Ep   1000  loss=0.2940  train_acc=0.9095  base_acc=0.9492±0.0092  val_novel_acc=0.9423±0.0108
+  Ep   1500  loss=0.3279  train_acc=0.9072  base_acc=0.9441±0.0098  val_novel_acc=0.9273±0.0111
+  Ep   2000  loss=0.2735  train_acc=0.9175  base_acc=0.9579±0.0074  val_novel_acc=0.9331±0.0113
+  Ep   2500  loss=0.2285  train_acc=0.9271  base_acc=0.9639±0.0076  val_novel_acc=0.9399±0.0101
+  Ep   3000  loss=0.2345  train_acc=0.9299  base_acc=0.9551±0.0092  val_novel_acc=0.9267±0.0115
+  Ep   3500  loss=0.1485  train_acc=0.9536  base_acc=0.9689±0.0069  val_novel_acc=0.9294±0.0117
+  Ep   4000  loss=0.1953  train_acc=0.9431  base_acc=0.9651±0.0077  val_novel_acc=0.9509±0.0092
+  Ep   4500  loss=0.1895  train_acc=0.9444  base_acc=0.9689±0.0073  val_novel_acc=0.9485±0.0093
+  Ep   5000  loss=0.2025  train_acc=0.9367  base_acc=0.9710±0.0072  val_novel_acc=0.9528±0.0092
+  Ep   5500  loss=0.1169  train_acc=0.9653  base_acc=0.9660±0.0082  val_novel_acc=0.9439±0.0108
+  Ep   6000  loss=0.1466  train_acc=0.9644  base_acc=0.9669±0.0078  val_novel_acc=0.9543±0.0091
+  Ep   6500  loss=0.1305  train_acc=0.9616  base_acc=0.9734±0.0059  val_novel_acc=0.9595±0.0082
+  Ep   7000  loss=0.1314  train_acc=0.9625  base_acc=0.9683±0.0079  val_novel_acc=0.9457±0.0099
+  Ep   7500  loss=0.1281  train_acc=0.9617  base_acc=0.9729±0.0071  val_novel_acc=0.9540±0.0095
+  Ep   8000  loss=0.1156  train_acc=0.9676  base_acc=0.9762±0.0064  val_novel_acc=0.9509±0.0094
+  Ep   8500  loss=0.0857  train_acc=0.9724  base_acc=0.9732±0.0078  val_novel_acc=0.9533±0.0092
+  Ep   9000  loss=0.1116  train_acc=0.9660  base_acc=0.9683±0.0076  val_novel_acc=0.9478±0.0103
+  Ep   9500  loss=0.1037  train_acc=0.9691  base_acc=0.9689±0.0086  val_novel_acc=0.9581±0.0086
+  Ep  10000  loss=0.1148  train_acc=0.9673  base_acc=0.9801±0.0057  val_novel_acc=0.9511±0.0104
+
+========================================================================
+FINAL META-TEST (novel classes, real test.csv rows)  [mode=54class]
+========================================================================
+  5-way  1-shot  acc=0.9133 ± 0.0097
+  5-way  5-shot  acc=0.9462 ± 0.0071
+
+  Best val novel acc (train.csv, used for checkpoint): 0.9595
+  Model saved    → G:\update\new\results_v4\maml\maml_iot_best_54class.pt
+========================================================================

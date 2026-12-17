@@ -1,0 +1,65 @@
+{
+  "k_shot": 5,
+  "episodes": 10000,
+  "drop_port": false,
+  "benign_classes": [
+    "Benign",
+    "Benign_Grafana",
+    "Benign_SSH"
+  ],
+  "novel_attacks": [
+    "BruteForce_HTTP",
+    "DDoS_ICMP_Flood",
+    "DDoS_UDP_Fragmentation",
+    "DoS_RSTFIN_Flood",
+    "FalseDataInjection_Replay",
+    "Mirai_Greeth_Flood",
+    "Recon_Masscan",
+    "Spoofing_SSH",
+    "Web_SQLi",
+    "Web_XSS"
+  ],
+  "best_val_ADR": 0.993000005185604,
+  "test_results": {
+    "4way_1shot": {
+      "episode_acc": 0.9865000158548355,
+      "episode_acc_ci95": 0.0035966342508489462,
+      "ADR": 0.9815000077709556,
+      "ADR_ci95": 0.0071285026282583205,
+      "FAR": 0.005055555673316121,
+      "FAR_ci95": 0.0023055085292724795,
+      "per_class_ADR": {
+        "DDoS_ICMP_Flood": 1.0,
+        "Web_SQLi": 0.8794326241134752,
+        "Web_XSS": 0.9902439024390244,
+        "DDoS_UDP_Fragmentation": 1.0,
+        "DoS_RSTFIN_Flood": 1.0,
+        "BruteForce_HTTP": 0.996078431372549,
+        "Spoofing_SSH": 1.0,
+        "FalseDataInjection_Replay": 0.97,
+        "Recon_Masscan": 1.0,
+        "Mirai_Greeth_Flood": 1.0
+      }
+    },
+    "4way_5shot": {
+      "episode_acc": 0.9954583452641964,
+      "episode_acc_ci95": 0.0010874152803294127,
+      "ADR": 0.9898333396017551,
+      "ADR_ci95": 0.003390060174240559,
+      "FAR": 0.001611111150123179,
+      "FAR_ci95": 0.0007919561742637789,
+      "per_class_ADR": {
+        "FalseDataInjection_Replay": 0.9823899371069182,
+        "Spoofing_SSH": 1.0,
+        "Web_XSS": 0.9925925925925926,
+        "Recon_Masscan": 1.0,
+        "BruteForce_HTTP": 0.9929078014184397,
+        "Mirai_Greeth_Flood": 1.0,
+        "DDoS_UDP_Fragmentation": 1.0,
+        "DoS_RSTFIN_Flood": 1.0,
+        "Web_SQLi": 0.9155555555555556,
+        "DDoS_ICMP_Flood": 1.0
+      }
+    }
+  }
+}

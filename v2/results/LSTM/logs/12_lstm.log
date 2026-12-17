@@ -1,0 +1,109 @@
+======================================================================
+LSTM Autoencoder — IoT Sensor Anomaly Detection (PyTorch)
+======================================================================
+Device:     cuda
+Date range: 2026-03-01 → 2026-04-13
+
+  ANOMALY 192.168.1.156        21,311 rows
+  ANOMALY 192.168.1.170        17,966 rows
+  FIX     192.168.1.181        removed 33,485 readings (start=2026-04-03 21:40:00, zeros dropped=True)
+  ANOMALY 192.168.1.181        47,794 rows
+  ANOMALY 192.168.1.231        311,138 rows
+  NORMAL  192.168.1.115        366,899 rows
+  NORMAL  192.168.1.127        366,927 rows
+  NORMAL  192.168.1.161        366,865 rows
+  NORMAL  192.168.1.173        362,584 rows
+  NORMAL  192.168.1.180        224,207 rows
+
+======================================================================
+TRAINING — one model per normal sensor
+======================================================================
+
+  [192.168.1.115]  366,899 rows
+    Train seqs: 293,511  Val seqs: 73,370
+    Early stop ep 39  val_loss=0.035362
+    Val mean_err: 0.031261
+
+  [192.168.1.127]  366,927 rows
+    Train seqs: 293,533  Val seqs: 73,376
+    Early stop ep 77  val_loss=0.002786
+    Val mean_err: 0.002282
+
+  [192.168.1.161]  366,865 rows
+    Train seqs: 293,483  Val seqs: 73,364
+    Early stop ep 39  val_loss=0.000746
+    Val mean_err: 0.000363
+
+  [192.168.1.173]  362,584 rows
+    Train seqs: 290,059  Val seqs: 72,507
+    Early stop ep 108  val_loss=0.003207
+    Val mean_err: 0.002478
+
+  [192.168.1.180]  224,207 rows
+    Train seqs: 179,357  Val seqs: 44,832
+    Early stop ep 53  val_loss=0.027851
+    Val mean_err: 0.010589
+
+Global threshold (p95): 0.045409
+
+======================================================================
+RECONSTRUCTION ERRORS
+======================================================================
+  NORMAL  192.168.1.115        mean_err=0.008311
+  NORMAL  192.168.1.127        mean_err=0.000927
+  NORMAL  192.168.1.161        mean_err=0.000361
+  NORMAL  192.168.1.173        mean_err=0.000660
+  NORMAL  192.168.1.180        mean_err=0.002972
+  ANOMALY 192.168.1.156        mean_min_err=23.251650  (min over 5 models)
+  ANOMALY 192.168.1.170        mean_min_err=15.028505  (min over 5 models)
+  ANOMALY 192.168.1.181        mean_min_err=0.058846  (min over 5 models)
+  ANOMALY 192.168.1.231        mean_min_err=36.197842  (min over 5 models)
+
+======================================================================
+EVALUATION
+======================================================================
+  accuracy               0.964226
+  precision              0.951121
+  recall                 0.856640
+  f1                     0.901412
+  auc_roc                0.941987
+  threshold              0.045409
+  mean_err_normal        0.002624
+  mean_err_anomaly       30.213457
+
+  Replay (181) excluded:
+  accuracy               0.982442
+  precision              0.949869
+  recall                 0.947909
+  f1                     0.948888
+  auc_roc                0.965157
+
+  Per sensor (flagged_rate = share of windows above threshold):
+       sensor    type      n  mean_err  median_err  flagged_rate
+192.168.1.115  normal 366890  0.008311    0.001973      0.033825
+192.168.1.127  normal 366918  0.000927    0.000528      0.001801
+192.168.1.161  normal 366856  0.000361    0.000324      0.000060
+192.168.1.173  normal 362575  0.000660    0.000185      0.000000
+192.168.1.180  normal 224198  0.002972    0.000910      0.019786
+192.168.1.156 anomaly  21302 23.251650   13.701818      0.658295
+192.168.1.170 anomaly  17957 15.028505    2.030869      0.544245
+192.168.1.181 anomaly  47785  0.058846    0.002297      0.187402
+192.168.1.231 anomaly 311129 36.197842   40.254692      0.991036
+
+======================================================================
+PLOTS
+======================================================================
+  Saved: training_history.png
+  Saved: reconstruction_errors.png
+  Saved: per_sensor_boxplot.png
+  Saved: per_sensor_normal.png
+  Saved: per_sensor_anomaly.png
+  Saved: metrics_summary.png
+  Saved: roc_curve.png
+  Saved: metrics_replay_excluded.csv, per_sensor.csv
+  Saved: metrics.csv
+  Saved 5 model files
+
+======================================================================
+DONE — output: C:\Users\zsy_9\Desktop\New folder\new\results_v2\lstm
+======================================================================

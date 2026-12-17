@@ -1,0 +1,207 @@
+{
+  "classes": [
+    "BruteForce_HTTP",
+    "DDoS_ICMP_Flood",
+    "DDoS_UDP_Fragmentation",
+    "DoS_RSTFIN_Flood",
+    "FalseDataInjection_Replay",
+    "Mirai_Greeth_Flood",
+    "Recon_Masscan",
+    "Spoofing_SSH",
+    "Web_SQLi",
+    "Web_XSS"
+  ],
+  "confusion_matrix": [
+    [
+      2672,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      50,
+      104
+    ],
+    [
+      0,
+      3120,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2850,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2790,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      36,
+      0,
+      0,
+      0,
+      2926,
+      0,
+      0,
+      0,
+      73,
+      130
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2835,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2982,
+      151,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3150,
+      0,
+      0
+    ],
+    [
+      182,
+      0,
+      0,
+      0,
+      133,
+      0,
+      0,
+      0,
+      2285,
+      460
+    ],
+    [
+      58,
+      0,
+      0,
+      0,
+      67,
+      0,
+      0,
+      0,
+      427,
+      2463
+    ]
+  ],
+  "accuracy": 0.9357666666666666,
+  "precision": 0.9366286183158617,
+  "recall": 0.936710797093588,
+  "f1_score": 0.9363867565030916,
+  "per_class": {
+    "BruteForce_HTTP": {
+      "precision": 0.9063772048846676,
+      "recall": 0.9277777777777778,
+      "f1": 0.9169526424159231,
+      "support": 2880
+    },
+    "DDoS_ICMP_Flood": {
+      "precision": 0.9993593850096092,
+      "recall": 1.0,
+      "f1": 0.99967958987504,
+      "support": 3120
+    },
+    "DDoS_UDP_Fragmentation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2850
+    },
+    "DoS_RSTFIN_Flood": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2790
+    },
+    "FalseDataInjection_Replay": {
+      "precision": 0.920125786163522,
+      "recall": 0.9244865718799368,
+      "f1": 0.922301024428684,
+      "support": 3165
+    },
+    "Mirai_Greeth_Flood": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2835
+    },
+    "Recon_Masscan": {
+      "precision": 1.0,
+      "recall": 0.9511961722488038,
+      "f1": 0.9749877390877881,
+      "support": 3135
+    },
+    "Spoofing_SSH": {
+      "precision": 0.9542562859739473,
+      "recall": 1.0,
+      "f1": 0.9765927763137499,
+      "support": 3150
+    },
+    "Web_SQLi": {
+      "precision": 0.8059964726631393,
+      "recall": 0.7467320261437909,
+      "f1": 0.7752332485156913,
+      "support": 3060
+    },
+    "Web_XSS": {
+      "precision": 0.7801710484637314,
+      "recall": 0.8169154228855722,
+      "f1": 0.7981205443940376,
+      "support": 3015
+    }
+  },
+  "model": "protonet",
+  "mode": "54class",
+  "n_way": 5,
+  "k_shot": 1,
+  "episodes": 400
+}
